@@ -91,8 +91,7 @@ def test_reference_window_matches_benchmark(scalar_log):
     ours = rows[
         (rows.equilibration_ps == REFERENCE[0]) & (rows.production_ps == REFERENCE[1])
     ].set_index("observable")
-    prod = read_production(scalar_log, REFERENCE[0], TOTAL_PS)
-    prod = prod[prod.time_ps <= TOTAL_PS + 1e-6]
+    prod = read_production(scalar_log, REFERENCE[0], TOTAL_PS, allow_longer=True)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         bench = box_result(prod, 120)

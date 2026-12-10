@@ -92,14 +92,17 @@ def load_run(task: tuple) -> dict | None:
         One row of per-run statistics, or ``None`` if the run is incomplete.
     """
     box, box_path, csv_path = task
-    production = read_production(
-        csv_path, EQUILIBRATION_PS, EQUILIBRATION_PS + PRODUCTION_PS
-    )
-    if production is None:
-        return None
     # The Sage runs are longer than the protocol; keep only its window.
-    end = EQUILIBRATION_PS + PRODUCTION_PS + 1e-6
-    production = production[production.time_ps <= end].reset_index(drop=True)
+    try:
+        production = read_production(
+            csv_path,
+            EQUILIBRATION_PS,
+            EQUILIBRATION_PS + PRODUCTION_PS,
+            allow_longer=True,
+        )
+    except (FileNotFoundError, ValueError) as err:
+        warnings.warn(f"Skipping {csv_path}: {err}", stacklevel=2)
+        return None
     reference = read(box_path)
     n_molecules = int(reference.info["n_molecules"])
     with warnings.catch_warnings():

@@ -48,10 +48,9 @@ from liquid_mixtures_inputs.constants import (  # noqa: E402
     SAGE_RUN_PS,
 )
 from ml_peg.analysis.molecular_dynamics.binary_mixtures.mixing import (  # noqa: E402
+    estimate_observables,
     mixing_matrix,
-    observables,
 )
-from ml_peg.analysis.utils.timeseries import estimate_mean  # noqa: E402
 
 REFERENCE = (EQUILIBRATION_PS, PRODUCTION_PS)  # the benchmark protocol
 TOTAL_PS = EQUILIBRATION_PS + PRODUCTION_PS
@@ -118,10 +117,11 @@ def truncated_estimates(task: tuple) -> list[dict]:
             (data.time_ps > equilibration)
             & (data.time_ps <= equilibration + production + 1e-6)
         ]
-        for name, series in observables(window, n_molecules).items():
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore", RuntimeWarning)
-                estimate = estimate_mean(series)
+        # The benchmark's estimators, so the reference window matches box_result
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            estimates = estimate_observables(window, n_molecules)
+        for name, estimate in estimates.items():
             rows.append(
                 {
                     "box_id": box_id,
