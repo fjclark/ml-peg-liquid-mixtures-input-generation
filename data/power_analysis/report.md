@@ -1,6 +1,6 @@
 # Power analysis: can one run per box rank MLPs?
 
-Generated 2026-11-09 by `power_analysis.py`. Method, full tables, literature and caveats: [details.md](details.md). Thresholds: [thresholds.csv](thresholds.csv), ready to paste into ml-peg as [metrics_snippet.yml](metrics_snippet.yml).
+Generated 2026-12-10 by `power_analysis.py`. Method, full tables, literature and caveats: [details.md](details.md). Thresholds: [thresholds.csv](thresholds.csv), ready to paste into ml-peg as [metrics_snippet.yml](metrics_snippet.yml).
 
 ml-peg runs every MLP once per box: 0.2 ns of NPT equilibration and 1 ns of production at a 1 fs time step. The 245 Sage runs (49 boxes × 5 replicates, [Sage report](../sage_summary/report.md)) stand in for MLP simulation noise. From them we estimate what one run per box can resolve, what it costs, and where ml-peg's 'good' and 'bad' thresholds should sit.
 
@@ -25,11 +25,11 @@ Every property is scored by MAZE (each error divided by a fixed σ_ref = sqrt(σ
 | ΔHmix MAE | 0.073 ± 0.012 | 0.698 | 0.097 | 3.5 | kJ/mol |
 | ΔHmix MAZE | 0.71 ± 0.11 | 7.88 | 0.93 | 39 |  |
 | Mixture density MAE | 0.00074 ± 0.00011 | 0.0129 | 0.001 | 0.064 | g/mL |
-| Mixture density MAZE | 0.80 ± 0.12 | 13.9 | 1.1 | 70 |  |
+| Mixture density MAZE | 0.80 ± 0.12 | 13.9 | 1 | 70 |  |
 | V^E MAE | 0.085 ± 0.015 | 0.322 | 0.11 | 1.6 | cm³/mol |
 | V^E MAZE | 0.81 ± 0.14 | 3.47 | 1.1 | 17 |  |
 | Pure density MAE | 0.00075 ± 0.00014 | 0.0122 | 0.001 | 0.064 | g/mL |
-| Pure density MAZE | 0.77 ± 0.14 | 12.5 | 1.1 | 70 |  |
+| Pure density MAZE | 0.77 ± 0.14 | 12.5 | 1 | 70 |  |
 
 The perfect-model floor depends on the run length (ΔHmix MAZE 0.71 at 1 ns, 0.52 at 2 ns), so the thresholds must be recomputed if the protocol changes.
 

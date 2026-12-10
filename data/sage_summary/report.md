@@ -1,6 +1,6 @@
 # Sage (openff-2.3.0) reference runs
 
-Generated 2026-11-09 by `summarise_sage.py`. Methods and statistics: [details.md](details.md). Every flagged box: [inspection.csv](inspection.csv).
+Generated 2026-12-10 by `summarise_sage.py`. Methods and statistics: [details.md](details.md). Every flagged box: [inspection.csv](inspection.csv).
 
 Sage was run through the benchmark protocol (0.2 ns NPT equilibration, 1 ns production) on all 49 boxes, 5 independent replicates each (245 runs). The replicate spread gives σ_Sage, the MAZE denominator, and Sage's own score sets the 'bad' thresholds ([power analysis](../power_analysis/report.md)).
 
@@ -27,12 +27,12 @@ Pooled over all boxes, the SD of the replicate means is 1.13× the within-run st
 
 ## Boxes to inspect
 
-46 items over 31 boxes or systems, all in [inspection.csv](inspection.csv) with links to their plots. Most are places to look rather than problems:
+42 items over 29 boxes or systems, all in [inspection.csv](inspection.csv) with links to their plots. Most are places to look rather than problems:
 
 | Category | Items | Boxes or systems |
 |---|---|---|
-| within/between mismatch | 21 | 13 |
-| low sampling | 7 | 7 |
+| within/between mismatch | 22 | 13 |
+| low sampling | 2 | 2 |
 | start dependence | 1 | 1 |
 | early density shift | 7 | 5 |
 | microheterogeneity | 3 | 3 |

@@ -1,6 +1,6 @@
 # Sage reference runs: details
 
-Generated 2026-11-09 by `summarise_sage.py`. Summary: [report.md](report.md).
+Generated 2026-12-10 by `summarise_sage.py`. Summary: [report.md](report.md).
 
 245 runs (49 boxes, 5 replicates), each 200 ps of equilibration and 1000 ps of production. 30 of 30 mixture points have all replicates. Per-run statistics: [runs.csv](runs.csv).
 
@@ -11,7 +11,7 @@ Within-run standard errors come from the autocorrelation (Chodera) estimator on 
 | Level | Observable | Tests | Median ratio | Pooled ratio | p | p_high < 0.05 | p_low < 0.05 |
 |---|---|---|---|---|---|---|---|
 | box | h | 49 | 0.92 | 1.13 | 0.01 | 9 | 2 |
-| box | density | 49 | 0.93 | 1.07 | 0.2 | 6 | 2 |
+| box | density | 49 | 0.93 | 1.07 | 0.2 | 7 | 2 |
 | point | hmix | 30 | 0.95 | 1.10 | 0.1 | 4 | 1 |
 | point | vex | 30 | 0.91 | 1.00 | 1 | 2 | 0 |
 
@@ -39,7 +39,7 @@ Our replicate means are compared with the published runs [`fb-fit-v3-single-mean
 
 h is the enthalpy per molecule, (E_pot + pV) / N in kJ/mol. The drift test splits production into 10 blocks of 100 ps.
 
-- **Independent samples.** Median n_eff 283 (correlation time 3.5 ps), minimum 34. 9 runs fall below ml-peg's minimum of 100.
+- **Independent samples.** Median n_eff 283 (correlation time 3.5 ps), minimum 34. 1 runs fall below ml-peg's minimum of 50.
 - **Equilibration.** The first 200 ps of production (200 to 400 ps) minus the rest of the run: median |shift| 0.0013 g/mL, max 0.0098 g/mL. 7 runs exceed 0.005 g/mL. Mean shift by replicate (g/mL, with the share of boxes above 0): 0: -0.0013 (16%), 1: -0.0001 (47%), 2: +0.0000 (43%), 3: +0.0014 (84%), 4: +0.0016 (69%). A shift shared by most boxes of one replicate points at that replicate's starting structures rather than at a system.
 - **Trends within a run.** Drift (slope of the block means) tests on h and density: 490 tests, Holm-corrected. Flagged: 0.
 - **Start dependence.** Replicate 0 (the distributed box) against a prediction interval from the rebuilt replicates; |t| > 4.0 is reported. About 2.7 of the 98 tests are expected above this by chance. All tests: [start_dependence.csv](start_dependence.csv).
@@ -50,8 +50,8 @@ Every box has a convergence plot in `figures/convergence/` and every system a pl
 
 Every item is in [inspection.csv](inspection.csv), with its evidence and plots. The categories, in rough order of concern:
 
-- **within/between mismatch** (21). Replicates (independently built boxes) scatter more than the within-run standard errors allow: likely a slow mode (conformers, local structure) that one 1 ns run does not sample, so a single run's confidence interval is too narrow there. Most entries are p < 0.05 before Holm correction only, so they are places to look, not individual results.
-- **low sampling** (7). A run with fewer than 100 independent samples (long correlation times, viscous or slowly reorganising liquids).
+- **within/between mismatch** (22). Replicates (independently built boxes) scatter more than the within-run standard errors allow: likely a slow mode (conformers, local structure) that one 1 ns run does not sample, so a single run's confidence interval is too narrow there. Most entries are p < 0.05 before Holm correction only, so they are places to look, not individual results.
+- **low sampling** (2). A run with fewer than 50 independent samples (long correlation times, viscous or slowly reorganising liquids).
 - **start dependence** (1). The distributed box (replicate 0) differs from the rebuilt replicates, so the starting structure may bias MLP runs.
 - **early density shift** (7). The density of the first 200 ps of production differs from the rest of the run by more than 0.005 g/mL: still relaxing after the 0.2 ns discard, or a large fluctuation.
 - **microheterogeneity** (3). Sage itself shows like-like clustering beyond random mixing; MLP demixing flags for this box should be compared against this Sage value.

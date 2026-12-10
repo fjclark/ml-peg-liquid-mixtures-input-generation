@@ -1,6 +1,6 @@
 # Power analysis: details
 
-Generated 2026-11-09 by `power_analysis.py`. Summary: [report.md](report.md). Tables: `box_noise.csv`, `truncation.csv`, `points.csv`, `metrics.csv`, `bootstrap.csv`, `allocation.csv`, `equilibration.csv`, `thresholds.csv`, `literature.csv`.
+Generated 2026-12-10 by `power_analysis.py`. Summary: [report.md](report.md). Tables: `box_noise.csv`, `truncation.csv`, `points.csv`, `metrics.csv`, `bootstrap.csv`, `allocation.csv`, `equilibration.csv`, `thresholds.csv`, `literature.csv`.
 
 ## Method
 
@@ -18,11 +18,11 @@ Single-run noise × sqrt(t / 1 ns), RMS over boxes and relative to 1 ns. A flat 
 
 | Production (ns) | σ ΔHmix (kJ/mol) | σ density (g/mL) | σ V^E (cm³/mol) | σ pure density (g/mL) | k (h) | k (density) |
 |---|---|---|---|---|---|---|
-| 0.25 | 0.162 | 0.00186 | 0.208 | 0.00159 | 1.13 | 1.13 |
+| 0.25 | 0.162 | 0.00187 | 0.208 | 0.00159 | 1.13 | 1.13 |
 | 0.5 | 0.136 | 0.00122 | 0.139 | 0.00110 | 1.20 | 1.00 |
 | 1 | 0.089 | 0.00088 | 0.109 | 0.00087 | 1.13 | 1.07 |
-| 1.5 | 0.072 | 0.00080 | 0.095 | 0.00075 | 1.11 | 1.15 |
-| 2 | 0.064 | 0.00075 | 0.088 | 0.00071 | 1.15 | 1.23 |
+| 1.5 | 0.072 | 0.00079 | 0.095 | 0.00075 | 1.11 | 1.15 |
+| 2 | 0.064 | 0.00076 | 0.088 | 0.00071 | 1.15 | 1.23 |
 
 Median single-run noise per point. k is the replicate SD / within-run sem ratio (1 if the within-run sem were right).
 
@@ -35,15 +35,15 @@ Minimum detectable error MDE = 2.80·sqrt(σ_sim² + σ_exp²): an error that si
 | ΔHmix | 0.5 | 0.384 | 0.64 | 53% | 0.014 | kJ/mol |
 | ΔHmix | 1 | 0.254 | 0.585 | 67% | 0.014 | kJ/mol |
 | ΔHmix | 2 | 0.187 | 0.529 | 70% | 0.014 | kJ/mol |
-| Mixture density | 0.5 | 0.00354 | 0.00503 | 81% | 0.0002 | g/mL |
-| Mixture density | 1 | 0.00271 | 0.00386 | 85% | 0.0002 | g/mL |
+| Mixture density | 0.5 | 0.00355 | 0.00504 | 81% | 0.0002 | g/mL |
+| Mixture density | 1 | 0.00271 | 0.00386 | 89% | 0.0002 | g/mL |
 | Mixture density | 2 | 0.0023 | 0.00355 | 89% | 0.0002 | g/mL |
 | V^E | 0.5 | 0.389 | 0.799 | 33% | 0.0041 | cm³/mol |
 | V^E | 1 | 0.304 | 0.529 | 33% | 0.0041 | cm³/mol |
 | V^E | 2 | 0.246 | 0.459 | 44% | 0.0041 | cm³/mol |
-| Pure density | 0.5 | 0.00318 | 0.00624 | 95% | 0.00015 | g/mL |
+| Pure density | 0.5 | 0.00318 | 0.00626 | 95% | 0.00015 | g/mL |
 | Pure density | 1 | 0.00252 | 0.00507 | 95% | 0.00015 | g/mL |
-| Pure density | 2 | 0.00214 | 0.00417 | 95% | 0.00015 | g/mL |
+| Pure density | 2 | 0.00214 | 0.00419 | 95% | 0.00015 | g/mL |
 
 ![per-point detection](figures/point_mde.png)
 
@@ -61,8 +61,8 @@ Metric noise for a Sage-like model (SD of the score over repeat benchmark runs),
 | Mixture density MAZE | 0.2 | 0.2 | 0.47 to 0.77 | 0.38 to 0.63 | 3.5 |
 | V^E MAE | 0.025 | 0.029 | 0.058 to 0.098 | 0.048 to 0.083 | 0.088 |
 | V^E MAZE | 0.23 | 0.27 | 0.54 to 0.92 | 0.45 to 0.77 | 1.1 |
-| Pure density MAE | 0.00022 | 0.00022 | 0.00054 to 0.00089 | 0.00045 to 0.00073 | 0.0015 |
-| Pure density MAZE | 0.23 | 0.24 | 0.56 to 0.92 | 0.47 to 0.77 | 1.9 |
+| Pure density MAE | 0.00022 | 0.00022 | 0.00054 to 0.00089 | 0.00045 to 0.00074 | 0.0016 |
+| Pure density MAZE | 0.23 | 0.24 | 0.56 to 0.92 | 0.47 to 0.77 | 2 |
 
 Noise also biases each score upwards, most for good models: a model whose true ΔHmix MAE is 0.17 kJ/mol scores 0.20 on average at 1 ns, against 0.71 for a true 0.70. Differences between good models are slightly compressed, but their order is kept.
 
@@ -82,7 +82,7 @@ For a ranking, what matters is the system spread of the *difference* between two
 
 Cost is Σ atoms × simulated time over the 49 boxes (73,031 atoms). GPU-days are an order of magnitude only: MACE-OFF23(M) runs 1.1×10⁶ steps/day for ~600-atom liquid boxes on one A100 ([arXiv:2312.15211](https://arxiv.org/abs/2312.15211), sec. III.3.2), scaled linearly to our 952 to 2,300-atom boxes. Faster and slower models scale the column, not the ratios.
 
-**Equilibration.** The mean over the 100 to 200 ps window minus the mean over the 1 ns production, over all 245 Sage runs, is -0.038 kJ/mol for h (p = 0.005) and +0.0007 g/mL for density (p = 4e-04). Even for Sage, starting from Sage-built boxes, the window is shifted. By replicate, the density shift is -0.0004 (0), +0.0017 (1), +0.0017 (2), +0.0011 (3), -0.0007 (4) g/mL; replicate 0 is the distributed box that MLP runs start from. An MLP also has to relax from Sage's density to its own, which this test cannot see, so 0.2 ns stays. Table: [equilibration.csv](equilibration.csv).
+**Equilibration.** The mean over the 100 to 200 ps window minus the mean over the 1 ns production, over all 245 Sage runs, is -0.038 kJ/mol for h (p = 0.005) and +0.0007 g/mL for density (p = 4e-04). Even for Sage, starting from Sage-built boxes, the window is shifted. By replicate, the density shift is -0.0004 (0), +0.0018 (1), +0.0017 (2), +0.0011 (3), -0.0008 (4) g/mL; replicate 0 is the distributed box that MLP runs start from. An MLP also has to relax from Sage's density to its own, which this test cannot see, so 0.2 ns stays. Table: [equilibration.csv](equilibration.csv).
 
 **Per-box run lengths.** For a fixed variance of ΔHmix MAE, mixture density MAE and pure density MAE (equally weighted, each relative to uniform 1 ns), the cheapest allocation runs each box for t ∝ sqrt(A_b / n_b), where A_b is the box's variance contribution and n_b its atom count, with at least 0.5 ns. It ranges from 0.5 to 2.1 ns ([allocation.csv](allocation.csv)); the longest runs go to pure_1_2_dichloroethane_298, pure_n_methylaniline_298, acetone_nmethylaniline_x230, nmp_dichloroethane_x200. It saves 7% of the cost. That assumes σ ∝ 1/sqrt(t), which section 1 shows is optimistic for short runs, so the real saving is smaller. Not worth the extra complexity.
 
